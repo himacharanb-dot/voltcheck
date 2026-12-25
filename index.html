@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoltCheck | EV Battery Intelligence</title>
+<style>
+:root{--black:#000;--white:#fff;--gray-light:#f5f5f7;--gray-med:#e5e5e7;--accent:#22c55e;--text-main:#1d1d1f;--text-secondary:#86868b}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+body{background:var(--white);color:var(--text-main);line-height:1.6;overflow-x:hidden}
+.container{width:100%;max-width:1100px;margin:0 auto;padding:0 30px}
+.section{padding:110px 0;text-align:center;opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.section.visible{opacity:1;transform:none}
+.section-title{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;line-height:1.1;letter-spacing:-.02em;margin:0 auto 30px;max-width:800px}
+nav{position:fixed;top:0;width:100%;height:70px;display:flex;justify-content:space-between;align-items:center;padding:0 50px;background:rgba(255,255,255,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,0,0,.05);z-index:1000}
+.logo{font-weight:800;font-size:1.4rem}
+.nav-links{display:flex;gap:30px}
+.nav-links a{text-decoration:none;color:var(--black);font-weight:500;font-size:.9rem}
+.mobile-menu-btn{display:none;font-size:1.5rem;background:none;border:none;cursor:pointer;color:var(--black)}
+.hero{min-height:100vh;display:flex;align-items:center;text-align:center;padding:100px 0 50px}
+.hero h1{font-size:clamp(2.8rem,7vw,5rem);line-height:1.1;margin:0 auto 20px;max-width:900px}
+.hero p{font-size:1.4rem;color:var(--text-secondary);margin-bottom:30px}
+.btn{display:inline-block;padding:16px 36px;background:var(--black);color:#fff;border-radius:100px;border:none;text-decoration:none;font-weight:600;font-size:1rem;cursor:pointer;transition:transform .3s}
+.btn:hover{transform:scale(1.04)}
+.battery{display:block;width:110px;margin:40px auto 0}
+.charge{transform-origin:bottom;transform-box:fill-box;animation:charge 2s ease-out both}
+@keyframes charge{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.problem-bg,.waitlist-bg{background:var(--black);color:var(--white)}
+.problem-bg p{max-width:650px;margin:0 auto;color:var(--gray-light);font-size:1.2rem}
+.process-bg{background:var(--gray-light)}
+.how-it-works-grid,.audience-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.step-card{background:var(--white);padding:35px;border-radius:24px;border:1px solid var(--gray-med);text-align:left}
+.step-card h3{color:var(--accent);margin-bottom:12px}
+.audience-item h3{font-size:2rem;margin-bottom:10px}
+.report-container{max-width:800px;margin:0 auto;background:var(--gray-light);padding:40px;border-radius:30px;text-align:left}
+.sample-tag{display:inline-block;font-size:.8rem;padding:4px 12px;background:var(--gray-med);border-radius:10px;margin-bottom:20px}
+.report-bar-wrap{margin:20px 0}
+.report-bar-bg{background:#d1d1d6;border-radius:10px;height:12px;overflow:hidden}
+.report-bar-fill{background:var(--accent);height:100%;width:0;transition:width 2s ease-out}
+.form-container{max-width:500px;margin:30px auto 0;text-align:left}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;margin-bottom:8px}
+input{width:100%;padding:15px;border-radius:12px;border:1px solid #333;background:#1d1d1f;color:#fff;font-size:1rem}
+.waitlist-bg .btn{width:100%;background:var(--accent);color:var(--black)}
+.demo-notice{margin-top:15px;font-size:.8rem;opacity:.6}
+footer{padding:60px 20px;text-align:center;color:var(--text-secondary);font-size:.9rem}
+@media (max-width:768px){
+  nav{padding:0 20px}
+  .nav-links{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;background:#fff;padding:20px;border-bottom:1px solid #ddd}
+  .nav-links.open{display:flex}
+  .mobile-menu-btn{display:block}
+  .how-it-works-grid,.audience-grid{grid-template-columns:1fr}
+  .container{padding:0 20px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">VoltCheck</div>
+  <div class="nav-links">
+    <a href="#problem">Problem</a>
+    <a href="#process">Process</a>
+    <a href="#report">Report</a>
+    <a href="#waitlist">Join</a>
+  </div>
+  <button class="mobile-menu-btn" id="menuToggle" aria-label="Menu">☰</button>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <h1>Predictable data for an <span style="color:var(--accent)">unpredictable</span> market.</h1>
+    <p>Planned battery health reports for India's used EVs.</p>
+    <a href="#waitlist" class="btn">Join the waitlist</a>
+    <svg class="battery" viewBox="0 0 100 160" aria-label="Battery graphic">
+      <rect x="35" y="2" width="30" height="12" rx="4" fill="#1d1d1f"/>
+      <rect x="8" y="14" width="84" height="142" rx="16" fill="none" stroke="#1d1d1f" stroke-width="5"/>
+      <rect class="charge" x="18" y="40" width="64" height="106" rx="8" fill="#22c55e"/>
+    </svg>
+  </div>
+</header>
+
+<section class="section problem-bg" id="problem">
+  <div class="container">
+    <h2 class="section-title">Pre-owned batteries are a mystery.</h2>
+    <p>Buying a used EV shouldn't be a guessing game. We plan to help buyers understand a battery's condition.</p>
+  </div>
+</section>
+
+<section class="section process-bg" id="process">
+  <div class="container">
+    <h2 class="section-title">Our planned process</h2>
+    <div class="how-it-works-grid">
+      <div class="step-card"><h3>01. Data retrieval</h3><p>Read battery data from the vehicle, where the car allows it.</p></div>
+      <div class="step-card"><h3>02. Review</h3><p>Look at capacity, temperature history and charge cycles.</p></div>
+      <div class="step-card"><h3>03. Report</h3><p>Share a simple summary of the estimated battery health.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="report">
+  <div class="container">
+    <h2 class="section-title">The sample report</h2>
+    <div class="report-container">
+      <span class="sample-tag">Sample data only</span>
+      <div class="report-bar-wrap">
+        <p>Estimated state of health: 94%</p>
+        <div class="report-bar-bg"><div class="report-bar-fill" data-target="94%"></div></div>
+      </div>
+      <div class="report-bar-wrap">
+        <p>Charge cycles: 142</p>
+        <div class="report-bar-bg"><div class="report-bar-fill" data-target="40%"></div></div>
+      </div>
+      <p style="font-size:.9rem;color:var(--text-secondary)">These numbers are made up to show the idea.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section process-bg" id="audience">
+  <div class="container">
+    <h2 class="section-title">Who it's for</h2>
+    <div class="audience-grid">
+      <div class="audience-item"><h3>Buyers</h3><p>Know more before you buy.</p></div>
+      <div class="audience-item"><h3>Sellers</h3><p>Show buyers a clear report.</p></div>
+      <div class="audience-item"><h3>Dealers</h3><p>Build trust with customers.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section waitlist-bg" id="waitlist">
+  <div class="container">
+    <h2 class="section-title">Join the waitlist</h2>
+    <p>Hear from us when we launch.</p>
+    <div class="form-container">
+      <form id="waitlistForm" name="waitlist" method="POST" data-netlify="true">
+        <input type="hidden" name="form-name" value="waitlist">
+        <div class="form-group">
+          <label for="userName">Full name</label>
+          <input type="text" id="userName" name="name" placeholder="Enter your name" required>
+        </div>
+        <div class="form-group">
+          <label for="userPhone">10-digit mobile number</label>
+          <input type="tel" id="userPhone" name="phone" placeholder="9XXXXXXXXX" required>
+        </div>
+        <button type="submit" class="btn">Join waitlist</button>
+      </form>
+      <p class="demo-notice">We save your name and number only to contact you about VoltCheck.</p>
+    </div>
+  </div>
+</section>
+
+<footer>VoltCheck &copy; 2026</footer>
+
+<script>
+const show = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('visible');
+    if (e.target.id === 'report') {
+      e.target.querySelectorAll('.report-bar-fill').forEach(b => b.style.width = b.dataset.target);
+    }
+    show.unobserve(e.target);
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.section').forEach(s => show.observe(s));
+
+const links = document.querySelector('.nav-links');
+document.getElementById('menuToggle').onclick = () => links.classList.toggle('open');
+links.onclick = () => links.classList.remove('open');
+
+const form = document.getElementById('waitlistForm');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const name = document.getElementById('userName').value.trim();
+  const phone = document.getElementById('userPhone').value.trim();
+  if (!name) { alert('Please enter your name.'); return; }
+  if (!/^[6-9]\d{9}$/.test(phone)) { alert('Please enter a valid 10-digit mobile number.'); return; }
+  try {
+    const res = await fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(new FormData(form)).toString()
+    });
+    if (!res.ok) throw new Error();
+    alert('Thanks! You are on the waitlist.');
+    form.reset();
+  } catch {
+    alert('Sorry, that did not send. Please try again.');
+  }
+});
+</script>
+</body>
+</html>
